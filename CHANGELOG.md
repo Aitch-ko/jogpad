@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.1](https://github.com/Aitch-ko/jogpad/compare/v0.21.0...v0.21.1) (2026-12-06)
+
+
+### Documentation
+
+* install jogpad mcp with uv tool or pipx ([#35](https://github.com/Aitch-ko/jogpad/issues/35)) ([4669878](https://github.com/Aitch-ko/jogpad/commit/4669878a0682bccb898b94c9919d66ea1eeb95bd))
+
 ## [0.21.0](https://github.com/Aitch-ko/jogpad/compare/v0.20.0...v0.21.0) (2026-12-06)
 
 
