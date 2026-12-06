@@ -61,6 +61,16 @@ def build_parser() -> argparse.ArgumentParser:
     program.add_argument(
         "--dry-run", action="store_true", help="Show the messages for the pad, write nothing."
     )
+    assistant = sub.add_parser(
+        "mcp",
+        help="MCP server for assistants such as Claude, on standard input and output. "
+        "Reads jogpad's state and pad; moves nothing. Needs jogpad[mcp].",
+    )
+    assistant.add_argument(
+        "--url",
+        default="http://localhost:7150",
+        help="Address of jogpad's web page, e.g. http://printer.local:7150.",
+    )
     return parser
 
 
@@ -73,6 +83,8 @@ def main(argv: list[str] | None = None) -> int:
         return _setup_switch(args.config_dir.expanduser())
     if args.command == "program-pad":
         return _program_pad(args.layout, args.device, args.dry_run)
+    if args.command == "mcp":
+        return _mcp(args.url)
     path = getattr(args, "config", None)
     try:
         config = load_config(path)
@@ -87,6 +99,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "keys":
         return _keys(config, args.device or config.input.devices)
     return _serve(config, path)
+
+
+def _mcp(url: str) -> int:
+    try:
+        import httpx2
+
+        from jogpad.mcp_server import create_server
+    except ImportError:
+        print(t("mcp.missing"), file=sys.stderr)
+        return 2
+    # Standard output carries the protocol, so nothing else may be printed there.
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
+    with httpx2.Client(base_url=url, timeout=10.0) as client:
+        create_server(client).run("stdio")
+    return 0
 
 
 def _setup_switch(config_dir: Path) -> int:

@@ -2,6 +2,7 @@
   "server.starting": "jogpad {version} listening on http://{host}:{port}",
   "server.panel_resized": "Camera panel in Mainsail and Fluidd set to {ratio} for the layout",
   "server.panel_unchecked": "Could not check the camera panel in Moonraker: {error}",
+  "mcp.missing": "The MCP server needs the extra: pip install \"jogpad[mcp]\"",
   "config.invalid": "Configuration {path} is invalid:\n{error}",
   "axis.selected": "Axis {axis}",
   "step.changed": "Step {step} mm",

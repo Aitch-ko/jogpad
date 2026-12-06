@@ -4,12 +4,12 @@
 
 ```text
 usage: jogpad [-h] [--version]
-              {serve,check-config,devices,keys,setup-switch,program-pad} ...
+              {serve,check-config,devices,keys,setup-switch,program-pad,mcp} ...
 
 Jog pendant for 3D printers and CNC machines.
 
 positional arguments:
-  {serve,check-config,devices,keys,setup-switch,program-pad}
+  {serve,check-config,devices,keys,setup-switch,program-pad,mcp}
     serve               Read the pad, jog the machine, serve the API.
     check-config        Validate a configuration file and exit.
     devices             List input devices (Linux).
@@ -17,6 +17,9 @@ positional arguments:
     setup-switch        Add the on/off switch for Mainsail and Fluidd to printer.cfg
                         and moonraker.conf, with backups.
     program-pad         Write a layout's key codes into a CH57x macro pad (Linux).
+    mcp                 MCP server for assistants such as Claude, on standard input
+                        and output. Reads jogpad's state and pad; moves nothing. Needs
+                        jogpad[mcp].
 
 options:
   -h, --help            show this help message and exit
@@ -86,4 +89,14 @@ options:
   --layout LAYOUT  Layout whose codes go in.
   --device DEVICE  hidraw node of the pad; found automatically if left out.
   --dry-run        Show the messages for the pad, write nothing.
+```
+
+## `jogpad mcp`
+
+```text
+usage: jogpad mcp [-h] [--url URL]
+
+options:
+  -h, --help  show this help message and exit
+  --url URL   Address of jogpad's web page, e.g. http://printer.local:7150.
 ```

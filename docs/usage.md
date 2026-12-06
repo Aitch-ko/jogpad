@@ -170,7 +170,9 @@ With a screen reader, the web page reads out every key you press and the action
 it triggers, and the buttons under **Set up** name their action, for example
 "Learn X+". Checking a direction asks what you saw move, so it needs sight or
 someone who watches. Everything the page sets up is also in `jogpad.toml`, and
-`jogpad keys` prints each key press with its action in a terminal.
+`jogpad keys` prints each key press with its action in a terminal. An
+assistant can answer questions about the pad, see
+[ask an assistant](#ask-an-assistant).
 
 No one blind or with low vision has tested jogpad yet. If you have, please
 [open an issue](https://github.com/Aitch-ko/jogpad/issues) and tell us what is
@@ -319,6 +321,50 @@ dark as chosen on the page under the same address, otherwise as your browser
 is set; the theme of Mainsail does not count. If you
 reach Mainsail over HTTPS, the browser blocks the view, since jogpad serves
 plain HTTP. The compact view is also at `http://printer.local:7150/?view=panel`.
+
+## Ask an assistant
+
+`jogpad mcp` lets an assistant such as Claude answer questions about the pad,
+by voice or text, while your hands stay on the machine: "Which step size is
+set?", "Why was that refused?", "What does the left knob do?". It only reads:
+no tool moves, homes, switches jogpad on or off or changes the configuration.
+The pad moves the machine.
+
+It runs on the computer of the assistant, not on the printer, and reads the
+web page's API over the network. Install it there:
+
+```bash
+pip install "jogpad[mcp]"
+```
+
+Then add it to the assistant, with your printer's address. For Claude Desktop,
+in `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "jogpad": {
+      "command": "jogpad",
+      "args": ["mcp", "--url", "http://printer.local:7150"]
+    }
+  }
+}
+```
+
+For Claude Code:
+
+```bash
+claude mcp add jogpad -- jogpad mcp --url http://printer.local:7150
+```
+
+The assistant gets four tools:
+
+| Tool | Answers |
+| --- | --- |
+| `jogpad_state` | step size, axis on the knob, HOME selection, last refusal and its reason, switched on or off |
+| `jogpad_pad` | every key and knob with its label, position and action |
+| `jogpad_settings` | step sizes, speeds, reversed axes, sounds that are set, locks, version |
+| `jogpad_watch_keys` | the keys pressed in the next seconds, to find out what a key does |
 
 ## Switch it on and off in Mainsail or Fluidd
 
