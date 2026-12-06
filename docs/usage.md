@@ -150,22 +150,31 @@ what it does through the pad and the printer:
   it form a cross for X and Y, and STOP is the top right corner.
 - **See**: a CH57x pad lights up green, yellow or red for the step size.
 - **Hear**: the printer's beeper counts the step size, once for the smallest
-  step, and plays a sound of its own when a key is refused. Both are off until
-  you set them, see [the step beep](#web-page) and
-  [hear a refusal](#hear-a-refusal).
+  step, plays a sound of its own when a key is refused, and another when HOME
+  opens the HOME selection. When the selection ends without homing, after 5 s
+  or another key, the refusal sound follows. All are off until you set them,
+  see [the step beep](#web-page) and [hear a refusal](#hear-a-refusal).
 
-A setup with both sounds, for a printer with an `M300` macro:
+A setup with all sounds, for a printer with an `M300` macro:
 
 ```toml
 [sounds]
 step = "M300 S1000 P100"
 refusal = "M300 S440 P600"
+home = "M300 S1500 P80\nG4 P80\nM300 S1500 P80"
 ```
 
-The HOME selection and the reason for a refusal still show only in the console
-and on the web page. No one with low vision has tested jogpad yet. If you have,
-please [open an issue](https://github.com/Aitch-ko/jogpad/issues) and tell us
-what is missing.
+The reason for a refusal still shows only in the console and on the web page.
+
+With a screen reader, the web page reads out every key you press and the action
+it triggers, and the buttons under **Set up** name their action, for example
+"Learn X+". Checking a direction asks what you saw move, so it needs sight or
+someone who watches. Everything the page sets up is also in `jogpad.toml`, and
+`jogpad keys` prints each key press with its action in a terminal.
+
+No one blind or with low vision has tested jogpad yet. If you have, please
+[open an issue](https://github.com/Aitch-ko/jogpad/issues) and tell us what is
+missing.
 
 ## Web page
 
@@ -388,4 +397,5 @@ refusal = "M300 S440 P600"
 
 jogpad sends it when a lock or the switch in Mainsail or Fluidd holds a key
 back, when the status cannot be read, and when Klipper refuses a move or
-homing, for example "Must home axis first". Empty, the default, stays silent.
+homing, for example "Must home axis first", and when the HOME selection ends
+without homing. Empty, the default, stays silent.

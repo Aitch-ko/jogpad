@@ -267,6 +267,25 @@ def test_home_selection_expires() -> None:
     assert backend.calls == [("move", "X", 0.01, 3000)]
 
 
+HOME_BEEPS = Config.model_validate({"sounds": {"home": "HOME_BEEP", "refusal": "BEEP"}})
+
+
+def test_home_selection_is_heard() -> None:
+    assert run(press(KPENTER), config=HOME_BEEPS).calls == [("gcode", "HOME_BEEP")]
+
+
+def test_home_selection_cancelled_by_a_key_is_heard_as_refusal() -> None:
+    assert run(press(KPENTER, KPASTERISK), config=HOME_BEEPS).calls[-1] == ("gcode", "BEEP")
+
+
+def test_expired_home_selection_is_heard_as_refusal() -> None:
+    backend = FakeBackend()
+    jogger = Jogger(HOME_BEEPS, backend)
+    jogger.handle(press(KPENTER), now=100.0)
+    jogger.tick(106.0)
+    assert backend.calls[-1] == ("gcode", "BEEP")
+
+
 def test_knob_moves_the_selected_axis() -> None:
     assert run(press(F13, F13), config=knob_config()).calls == [("move", "X", 0.02, 3000)]
 

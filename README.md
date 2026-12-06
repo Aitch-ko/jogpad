@@ -103,11 +103,12 @@ Early development. Working today, on Linux with Klipper:
   key, at most 250 mm/s
 - every move and homing shows up in the Mainsail or Fluidd console
 - the printer's beeper can count the step size: once for the smallest, twice
-  for the next; and a sound of its own tells a refused key
+  for the next; sounds of their own tell a refused key and the HOME selection
 - a web page in English and German, light or dark, that draws the pad with
   arrows and signs in the colour of each axis on its keys and over its knobs,
   shows each key press live and the step size from green to red, learns keys
-  and checks the direction of each axis; reachable from every computer in the
+  and checks the direction of each axis; announces key presses to screen
+  readers; reachable from every computer in the
   network, changes only from those Moonraker trusts
 - a switch in Mainsail and Fluidd that turns jogpad off, STOP included
 - the pad and its state as a camera panel in Mainsail and Fluidd, sized to

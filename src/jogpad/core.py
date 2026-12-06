@@ -228,6 +228,7 @@ class Jogger:
                 self._home_axes = []
                 self._home_deadline = now + self.config.jog.home_timeout
                 self._notify("home.select")
+                self._beep_home()
         self._flush(moves)
         # The status belongs to these presses; a hold that starts later reads its own.
         self._status = None
@@ -236,6 +237,7 @@ class Jogger:
         if self._home_axes is not None and now >= self._home_deadline:
             self._home_axes = None
             self._notify("home.cancelled")
+            self._beep_refusal()
         hold = self._hold
         if hold is not None and not hold.is_stopped and now >= hold.due:
             self._keep_moving(hold, now)
@@ -304,6 +306,11 @@ class Jogger:
         if beep:
             self._call(self.backend.gcode, beep)
 
+    def _beep_home(self) -> None:
+        beep = self.config.sounds.home
+        if beep:
+            self._call(self.backend.gcode, beep)
+
     def _handle_home_key(self, action: Action) -> None:
         assert self._home_axes is not None
         if action in AXIS_ACTIONS and AXIS_ACTIONS[action][0] != "E":
@@ -320,6 +327,7 @@ class Jogger:
         axes, self._home_axes = sorted(self._home_axes), None
         if action is not Action.HOME:
             self._notify("home.cancelled")
+            self._beep_refusal()
             return
         if self._refused():
             return

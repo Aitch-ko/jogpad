@@ -44,6 +44,7 @@ jogpad reads a TOML file, by default none (all values below apply). Pass it with
 | --- | --- | --- |
 | `step` | `""` | G-code for one beep, e.g. `M300 S1000 P100` where `printer.cfg` has an `M300` macro for the printer's beeper. When the step size changes, jogpad sends it once for the smallest step size, twice for the next, and so on, so the step size is known without a look at the pad. Empty: no beep. |
 | `refusal` | `""` | G-code for the sound of a refusal, e.g. one long beep such as `M300 S440 P600`: a lock or the switch holds a key back, the status cannot be read, or the firmware refuses a move or homing. A key that does nothing is then heard, not only seen. Empty: no sound. |
+| `home` | `""` | G-code for the sound of the HOME key opening the HOME selection, e.g. two short beeps. When the selection ends without homing, after the time out or another key, jogpad sends `refusal`. Empty: no sound. |
 
 ## `[server]`
 
