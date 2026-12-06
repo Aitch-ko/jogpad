@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.21.0](https://github.com/Aitch-ko/jogpad/compare/v0.20.0...v0.21.0) (2026-12-06)
+
+
+### Features
+
+* jogpad mcp lets an assistant answer questions about the pad, read only ([#32](https://github.com/Aitch-ko/jogpad/issues/32)) ([ecf45a2](https://github.com/Aitch-ko/jogpad/commit/ecf45a267bfa94ef045e0e9df6598ad0b2e696fd))
+
+
+### Bug Fixes
+
+* jogpad_watch_keys ends on time and does not stop early in a quiet window ([#34](https://github.com/Aitch-ko/jogpad/issues/34)) ([8a117dc](https://github.com/Aitch-ko/jogpad/commit/8a117dc86c1c9f2f818076c10a7a04227b5b9b82))
+
 ## [0.20.0](https://github.com/Aitch-ko/jogpad/compare/v0.19.0...v0.20.0) (2026-12-06)
 
 
