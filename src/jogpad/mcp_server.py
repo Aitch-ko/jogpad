@@ -8,7 +8,7 @@ may move a machine. Needs the extra `jogpad[mcp]`.
 from __future__ import annotations
 
 import json
-import time
+import threading
 from typing import Any
 
 import httpx2
@@ -118,19 +118,22 @@ def get_settings(client: httpx2.Client) -> dict[str, Any]:
 
 def watch_keys(client: httpx2.Client, seconds: float) -> list[dict[str, Any]]:
     seconds = min(max(seconds, 0.0), WATCH_MAX_S)
-    deadline = time.monotonic() + seconds
     lines: list[str] = []
-    # The stream sends a keep-alive every 15 s; the read time out ends a quiet one sooner.
-    timeout = httpx2.Timeout(10.0, read=max(seconds, 0.1))
-    try:
-        with client.stream("GET", "/api/events", timeout=timeout) as response:
-            response.raise_for_status()
+    # No read time out: the stream is quiet between presses, and the timer ends it.
+    timeout = httpx2.Timeout(10.0, read=None)
+    with client.stream("GET", "/api/events", timeout=timeout) as response:
+        response.raise_for_status()
+        # A read time out restarts with every line, so a press late in the window
+        # would stretch it; closing the stream from a timer ends it on time.
+        timer = threading.Timer(seconds, response.close)
+        timer.start()
+        try:
             for line in response.iter_lines():
                 lines.append(line)
-                if time.monotonic() >= deadline:
-                    break
-    except httpx2.ReadTimeout:
-        pass
+        except (httpx2.TransportError, httpx2.StreamError):
+            pass
+        finally:
+            timer.cancel()
     return parse_presses(lines)
 
 
