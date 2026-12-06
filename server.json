@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Aitch-ko/jogpad",
+  "title": "jogpad",
+  "description": "Read-only answers about a jog pendant on a Klipper printer: step size, keys, refusals.",
+  "repository": {
+    "url": "https://github.com/Aitch-ko/jogpad",
+    "source": "github"
+  },
+  "websiteUrl": "https://aitch-ko.github.io/jogpad/usage/#ask-an-assistant",
+  "version": "0.21.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "jogpad",
+      "version": "0.21.1",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "mcp>=2"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "named",
+          "name": "--url",
+          "description": "Address of jogpad's web page on the printer",
+          "placeholder": "http://printer.local:7150",
+          "format": "string",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}
