@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.0](https://github.com/Aitch-ko/jogpad/compare/v0.19.0...v0.20.0) (2026-12-06)
+
+
+### Features
+
+* screen readers hear key presses on the web page, and HOME has a sound of its own ([#29](https://github.com/Aitch-ko/jogpad/issues/29)) ([9bfb1c2](https://github.com/Aitch-ko/jogpad/commit/9bfb1c2d9ad52cdd4e201c04be5492418f21005b))
+
 ## [0.19.0](https://github.com/Aitch-ko/jogpad/compare/v0.18.2...v0.19.0) (2026-11-01)
 
 
