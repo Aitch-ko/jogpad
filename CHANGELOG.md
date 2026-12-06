@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.2](https://github.com/Aitch-ko/jogpad/compare/v0.21.1...v0.21.2) (2026-12-06)
+
+
+### Documentation
+
+* jogpad mcp can be listed in the official MCP Registry ([#37](https://github.com/Aitch-ko/jogpad/issues/37)) ([793e782](https://github.com/Aitch-ko/jogpad/commit/793e7827d56a5be329c297ae8d480e3c083db9a8))
+
 ## [0.21.1](https://github.com/Aitch-ko/jogpad/compare/v0.21.0...v0.21.1) (2026-12-06)
 
 
