@@ -111,6 +111,8 @@ Early development. Working today, on Linux with Klipper:
   readers; reachable from every computer in the
   network, changes only from those Moonraker trusts
 - a switch in Mainsail and Fluidd that turns jogpad off, STOP included
+- `jogpad mcp` lets an assistant such as Claude answer questions about the
+  pad and its state; it only reads, the pad moves the machine
 - the pad and its state as a camera panel in Mainsail and Fluidd, sized to
   the pad and with a link to the full page
 - an installer that sets jogpad up as a service next to Klipper and downloads
