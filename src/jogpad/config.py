@@ -248,6 +248,12 @@ class SoundsConfig(_Section):
         "or the firmware refuses a move or homing. A key that does nothing is then heard, "
         "not only seen. Empty: no sound.",
     )
+    home: str = Field(
+        "",
+        description="G-code for the sound of the HOME key opening the HOME selection, "
+        "e.g. two short beeps. When the selection ends without homing, after the time out "
+        "or another key, jogpad sends `refusal`. Empty: no sound.",
+    )
 
 
 class ServerConfig(_Section):

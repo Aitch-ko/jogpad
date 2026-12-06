@@ -287,7 +287,8 @@ function showEvent(event) {
   const list = $("recent");
   list.querySelector(".empty")?.remove();
   const action = event.action ? labels[event.action] || event.action : t("ui.unassigned");
-  list.prepend(el("li", {}, el("span", {}, `${event.name} (${event.code})`), el("span", {}, action)));
+  // The list is a live region; the space keeps code and action apart when read aloud.
+  list.prepend(el("li", {}, el("span", {}, `${event.name} (${event.code})`), " ", el("span", {}, action)));
   while (list.children.length > RECENT) list.lastChild.remove();
   if (waiter) waiter(event);
 }
@@ -308,7 +309,19 @@ function renderKeys() {
       {},
       el("th", { scope: "row" }, labels[action]),
       el("td", { class: "mono" }, keys.join(", ") || "–"),
-      el("td", {}, el("button", { type: "button", onclick: () => learnKey(action) }, t("ui.learn"))),
+      el(
+        "td",
+        {},
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-label": t("ui.learn_action", { action: labels[action] }),
+            onclick: () => learnKey(action),
+          },
+          t("ui.learn"),
+        ),
+      ),
     );
   });
   $("keys").replaceChildren(...rows);
@@ -350,7 +363,19 @@ function renderDirections() {
       {},
       el("th", { scope: "row" }, axis),
       el("td", {}, inverted ? t("ui.inverted") : "–"),
-      el("td", {}, el("button", { type: "button", onclick: () => checkDirection(axis) }, t("ui.check"))),
+      el(
+        "td",
+        {},
+        el(
+          "button",
+          {
+            type: "button",
+            "aria-label": t("ui.check_axis", { axis }),
+            onclick: () => checkDirection(axis),
+          },
+          t("ui.check"),
+        ),
+      ),
     );
   });
   $("directions").replaceChildren(...rows);
