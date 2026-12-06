@@ -331,11 +331,22 @@ no tool moves, homes, switches jogpad on or off or changes the configuration.
 The pad moves the machine.
 
 It runs on the computer of the assistant, not on the printer, and reads the
-web page's API over the network. Install it there:
+web page's API over the network. Install it there as a tool of its own, with
+[uv](https://docs.astral.sh/uv/):
 
 ```bash
-pip install "jogpad[mcp]"
+uv tool install "jogpad[mcp]"
 ```
+
+or with [pipx](https://pipx.pypa.io/):
+
+```bash
+pipx install "jogpad[mcp]"
+```
+
+Both give jogpad an environment of its own and put the `jogpad` command on the
+path. A plain `pip install` into the system Python also works, but upgrades
+packages there that other programs may need in older versions.
 
 Then add it to the assistant, with your printer's address. For Claude Desktop,
 in `claude_desktop_config.json`:
