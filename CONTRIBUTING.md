@@ -77,7 +77,8 @@ Versions follow [Semantic Versioning](https://semver.org/), starting at `0.x`.
 [release-please](https://github.com/googleapis/release-please) keeps a release
 pull request open that bumps the version and updates `CHANGELOG.md` from the
 commit titles. Merging it tags `vX.Y.Z` and creates the GitHub release; the
-release publishes the package to PyPI.
+release publishes the package to PyPI and then `server.json` to the
+[MCP Registry](https://registry.modelcontextprotocol.io).
 
 An update from the update panel of Mainsail and Fluidd installs the new package
 and restarts jogpad, but does not run the installer. So a change that existing
