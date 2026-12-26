@@ -13,6 +13,7 @@ nav = [
   { "Safety" = "safety.md" },
   { "Installation" = "installation.md" },
   { "Klipper setup" = "usage.md" },
+  { "Pad holder" = "pad-holder.md" },
   { "Reference" = [
     { "Configuration" = "reference/config.md" },
     { "Command line" = "reference/cli.md" },
