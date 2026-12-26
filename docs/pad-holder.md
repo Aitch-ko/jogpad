@@ -16,6 +16,10 @@ so you can take it out and hold it in your hand while you look at the nozzle.
   infill set
 - [STEP](assets/pad-holder/jogpad-pad-holder-3030.step) to change it in CAD
 
+The model is under the
+[MIT License](https://github.com/Aitch-ko/jogpad/blob/main/LICENSE), like the
+rest of jogpad.
+
 ## Check first
 
 | What | The holder is made for |
