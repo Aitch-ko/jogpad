@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.svg" alt="Animation: the big knob of a macro pad with nine keys and three knobs is turned; with every detent the nozzle moves down one step towards a sheet of paper, and the console reports each move. The step key switches from 1 mm to 0.01 mm, and the pad's light from red to green" width="760">
+  <img src="docs/assets/demo.webp" alt="Animation: on a touchscreen the finger slips from 0.1 to 10 mm and the nozzle digs into the bed. With jogpad, the step key switches the step size and the colour of the pad's light, every detent of the big knob moves the nozzle down one step until the paper just grips, and the console reports each move" width="760">
 </p>
 
 ## Sound familiar?
