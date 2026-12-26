@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.3](https://github.com/Aitch-ko/jogpad/compare/v0.21.2...v0.21.3) (2026-12-26)
+
+
+### Documentation
+
+* printed holder for the CH57x pad on 3030 extrusions ([#40](https://github.com/Aitch-ko/jogpad/issues/40)) ([d53fb56](https://github.com/Aitch-ko/jogpad/commit/d53fb56dc26b7452835f980e03194f5883c0770e))
+
 ## [0.21.2](https://github.com/Aitch-ko/jogpad/compare/v0.21.1...v0.21.2) (2026-12-06)
 
 
