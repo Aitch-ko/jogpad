@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jogpad demo</title>
+<script type="importmap">
+{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js"}}
+</script>
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; }
+#root {
+  position: relative; width: 760px; height: 456px; border-radius: 12px; overflow: hidden;
+  background: #12161b; color: #e8ecef; font: 500 15px/1.3 "Segoe UI", system-ui, sans-serif;
+}
+#gl { position: absolute; left: 0; top: 0; }
+#caption {
+  position: absolute; left: 18px; right: 18px; top: 0; height: 56px;
+  display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600;
+}
+#tag {
+  padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 700;
+  white-space: nowrap; color: #fff;
+}
+#intro {
+  position: absolute; left: 500px; top: 92px; width: 240px;
+  font-size: 18px; line-height: 24px; color: #b9c5cf;
+}
+#intro p { margin-bottom: 18px; }
+#intro b { color: #fff; }
+.panel {
+  position: absolute; top: 56px; width: 362px; height: 310px;
+  border-radius: 8px; border: 2px solid #2a323a; pointer-events: none;
+}
+#nozzle-panel { left: 12px; }
+#control-panel { left: 386px; }
+#nozzle-dim {
+  position: absolute; inset: 0; border-radius: 6px; background: #0b0e11; opacity: .45;
+}
+.eyes {
+  position: absolute; left: 8px; top: 8px; display: flex; gap: 7px; align-items: center;
+  padding: 3px 9px; border-radius: 6px; background: #f2f5f7; color: #14181d;
+  font-size: 13px; font-weight: 700;
+}
+.verdict { position: absolute; left: 0; right: 0; top: 44px; text-align: center; }
+.verdict b { padding: 6px 12px; border-radius: 6px; font-size: 17px; color: #fff; }
+#crash b { background: #d92d2d; }
+#grip b { background: #1f9d4d; }
+#layers {
+  position: absolute; left: 10px; font-size: 14px; line-height: 20px; font-weight: 700; color: #fff;
+}
+#layers span { color: #c5ced6; }
+#gap {
+  position: absolute; right: 10px; bottom: 8px; text-align: right;
+  font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 5px #000, 0 0 3px #000;
+}
+#gap small { display: block; font-size: 12px; font-weight: 600; color: #c5ced6; }
+#steps {
+  position: absolute; left: 10px; bottom: 10px; display: flex; gap: 5px; align-items: center;
+  font-size: 13px; font-weight: 700;
+}
+#steps span { padding: 3px 8px; border-radius: 6px; background: #20272ee0; color: #8d99a3; }
+#console {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; height: 68px; padding: 5px 12px;
+  overflow: hidden; background: #0a0d10; border: 1px solid #2a323a; border-radius: 8px;
+  font: 600 18px/28px Consolas, monospace; color: #fff;
+}
+#console i { position: absolute; right: 12px; top: 5px; font: 600 12px/20px "Segoe UI"; color: #8794a0; }
+</style>
+</head>
+<body>
+<div id="root">
+  <canvas id="gl"></canvas>
+  <div id="caption"><span id="tag"></span><span id="text"></span></div>
+  <div id="intro">
+    <p><b>One press or one detent</b><br>is one step</p>
+    <p><b>The light</b><br>shows the step size</p>
+    <p><b>The console</b><br>shows every move</p>
+  </div>
+  <div class="panel" id="nozzle-panel">
+    <div id="nozzle-dim"></div>
+    <div class="eyes" id="nozzle-eyes"></div>
+    <div class="verdict" id="crash"><b>10 mm instead of 0.1 mm</b></div>
+    <div class="verdict" id="grip"><b>Paper just grips</b></div>
+    <div id="layers">&uarr; paper, 0.1 mm<br><span>bed</span></div>
+    <div id="gap"></div>
+  </div>
+  <div class="panel" id="control-panel">
+    <div class="eyes" id="control-eyes"></div>
+    <div id="steps"></div>
+  </div>
+  <div id="console"><i>Mainsail / Fluidd console</i><div id="lines"></div></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
