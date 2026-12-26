@@ -33,7 +33,8 @@ lasers and other machines: see [use cases](use-cases.md).
   shows up with USB ID 1189:8840 (`lsusb` shows it), and
   [`jogpad program-pad`](usage.md#program-a-ch57x-macro-pad) sets it up
   without the vendor's software. Pads with 1189:8890 speak another protocol
-  and do not work yet.
+  and do not work yet. For machines built from 3030 extrusions there is a
+  [printed holder](pad-holder.md).
 
 ## Status
 

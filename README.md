@@ -91,7 +91,8 @@ tells which of them jogpad covers today and which are planned.
   step size. It is sold under many names. jogpad is tested with one that
   shows up with USB ID 1189:8840 (`lsusb` shows it), and `jogpad program-pad`
   sets it up without the vendor's software. Pads with 1189:8890 speak another
-  protocol and do not work yet.
+  protocol and do not work yet. For machines built from 3030 extrusions there
+  is a [printed holder](docs/pad-holder.md).
 
 ## Status
 
@@ -169,6 +170,7 @@ source lives in [`docs/`](docs/) and is built with
 | --- | --- |
 | [Installation](docs/installation.md) | installer, updates, development setup |
 | [Klipper setup](docs/usage.md) | find the pad, write `jogpad.toml`, keys, web page |
+| [Pad holder](docs/pad-holder.md) | 3D-printed holder for the macro pad on a 3030 extrusion |
 | [Safety](docs/safety.md) | what STOP does and does not do |
 | [Use cases](docs/use-cases.md) | machines and tasks jogpad covers |
 | [Configuration](docs/reference/config.md), [CLI](docs/reference/cli.md), [API](docs/reference/api.md) | reference, generated from the code |
