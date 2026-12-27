@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.4](https://github.com/Aitch-ko/jogpad/compare/v0.21.3...v0.21.4) (2026-12-26)
+
+
+### Documentation
+
+* a 3D animation in the README compares touchscreen and jogpad ([#42](https://github.com/Aitch-ko/jogpad/issues/42)) ([17ba5f1](https://github.com/Aitch-ko/jogpad/commit/17ba5f12892507a4fc3c2ac5fef0ae5a914d9f2d))
+
 ## [0.21.3](https://github.com/Aitch-ko/jogpad/compare/v0.21.2...v0.21.3) (2026-12-26)
 
 
