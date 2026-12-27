@@ -44,6 +44,9 @@ Rules that make this possible:
   `pip install -e ".[screenshots]"`, once `playwright install chromium`, then
   `python scripts/screenshots.py`. A new screen that users need to find gets
   a screenshot in the docs, added to that script.
+- The animation at the top of the README comes from `scripts/demo/`. If it no
+  longer matches the pad or its behaviour, change the scene there and run
+  `python scripts/demo/render.py` on Windows.
 - Every configuration field has a `description`; it becomes the reference.
 - Every user-facing message goes through `t("some.key")` (or, in the core,
   `self._notify("some.key")`) with a literal key, and the key is added to
