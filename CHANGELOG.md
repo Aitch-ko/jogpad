@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.5](https://github.com/Aitch-ko/jogpad/compare/v0.21.4...v0.21.5) (2026-12-27)
+
+
+### Documentation
+
+* the scripts that render the README animation ([#44](https://github.com/Aitch-ko/jogpad/issues/44)) ([843a254](https://github.com/Aitch-ko/jogpad/commit/843a254fae70cff0455e0aeaa7eadaae8e8629ea))
+
 ## [0.21.4](https://github.com/Aitch-ko/jogpad/compare/v0.21.3...v0.21.4) (2026-12-26)
 
 
