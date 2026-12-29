@@ -8,13 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://aitch-ko.github.io/jogpad/usage/#ask-an-assistant",
-  "version": "0.21.5",
+  "version": "0.21.6",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "jogpad",
-      "version": "0.21.5",
+      "version": "0.21.6",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {
