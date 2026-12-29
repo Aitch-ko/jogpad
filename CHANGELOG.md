@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.6](https://github.com/Aitch-ko/jogpad/compare/v0.21.5...v0.21.6) (2026-12-29)
+
+
+### Documentation
+
+* how an assistant reads jogpad's HTTP API without MCP ([#47](https://github.com/Aitch-ko/jogpad/issues/47)) ([99a54dc](https://github.com/Aitch-ko/jogpad/commit/99a54dc22a05ced51d8ccca768a6afe1cab157d8))
+
 ## [0.21.5](https://github.com/Aitch-ko/jogpad/compare/v0.21.4...v0.21.5) (2026-12-27)
 
 
