@@ -377,6 +377,33 @@ The assistant gets four tools:
 | `jogpad_settings` | step sizes, speeds, reversed axes, sounds that are set, locks, version |
 | `jogpad_watch_keys` | the keys pressed in the next seconds, to find out what a key does |
 
+### Without MCP
+
+An assistant that can run commands or code in your network, such as Claude
+Code, can also ask the [HTTP API](reference/api.md) directly, with nothing to
+install:
+
+| Address | Answers |
+| --- | --- |
+| `/api/state` | step size, axis on the knob, HOME selection, last refusal and its reason, switched on or off |
+| `/api/pad` | every key and knob with its label, position and action |
+| `/api/config` | the whole configuration: step sizes, speeds, reversed axes, sounds, locks |
+| `/api/events` | key presses as they happen, as a stream that does not end by itself |
+
+`/openapi.json` describes the whole API for tools that read OpenAPI. Give the
+assistant these instructions, with your printer's address:
+
+```text
+jogpad runs at http://printer.local:7150. Answer my questions about the pad
+from /api/state, /api/pad and /api/config. Send only GET requests: never
+change the configuration, learn keys or switch jogpad on or off.
+```
+
+The API does not move the machine, but unlike `jogpad mcp` it can change the
+configuration and switch jogpad off, from every computer Moonraker trusts. The
+instructions ask the assistant not to; they do not prevent it. Where that
+matters, use `jogpad mcp`.
+
 ## Switch it on and off in Mainsail or Fluidd
 
 A switch in Mainsail and Fluidd turns jogpad off while you do not need it.
